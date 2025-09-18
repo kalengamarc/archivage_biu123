@@ -1,0 +1,435 @@
+:root {
+    --whatsapp-green: #ebc908;
+    --whatsapp-light-green: #25D366;
+    --gold: #12af19;
+    --dark-gold: #D4AF37;
+    --light-bg: #f0f2f5;
+}
+
+/* Variables CSS personnalisées */
+:root {
+    --primary-color: #128C7E;
+    --primary-hover: #0e766b;
+    --secondary-color: #f8f9fa;
+    --text-color: #333;
+    --border-color: #dee2e6;
+    --shadow-sm: 0 2px 4px rgba(0,0,0,0.05);
+    --shadow-md: 0 4px 6px rgba(0,0,0,0.1);
+    --shadow-lg: 0 10px 15px rgba(0,0,0,0.1);
+    --transition: all 0.3s ease;
+    --border-radius: 8px;
+}
+
+/* Style général */
+body {
+    background-color: var(--light-bg);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 1.6;
+    color: #333;
+}
+
+/* Styles pour le formulaire d'ajout de document */
+.card {
+    border: none;
+    border-radius: var(--border-radius);
+    overflow: hidden;
+    transition: var(--transition);
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-lg);
+}
+
+.card-header {
+    background: linear-gradient(135deg, var(--primary-color), var(--primary-hover));
+    border-bottom: none;
+    padding: 1.25rem 1.5rem;
+}
+
+.card-header h2 {
+    font-weight: 600;
+    letter-spacing: 0.5px;
+}
+
+.form-control, .form-select {
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius);
+    padding: 0.75rem 1rem;
+    transition: var(--transition);
+}
+
+.form-control:focus, .form-select:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 0.25rem rgba(18, 140, 126, 0.15);
+}
+
+.form-control-lg {
+    font-size: 1rem;
+}
+
+.input-group-text {
+    background-color: #f8f9fa;
+    border: 1px solid var(--border-color);
+    border-right: none;
+    color: var(--primary-color);
+    transition: var(--transition);
+}
+
+.input-group:focus-within .input-group-text {
+    border-color: var(--primary-color);
+    background-color: rgba(18, 140, 126, 0.05);
+}
+
+/* Style personnalisé pour le champ de fichier */
+.file-upload-wrapper {
+    position: relative;
+}
+
+.file-upload-wrapper input[type=file] {
+    cursor: pointer;
+}
+
+.file-upload-wrapper input[type=file]::-webkit-file-upload-button {
+    visibility: hidden;
+    display: none;
+}
+
+.file-upload-wrapper::before {
+    content: 'Parcourir';
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: var(--primary-color);
+    color: white;
+    padding: 0.35rem 1rem;
+    border-radius: 4px;
+    font-size: 0.875rem;
+    transition: var(--transition);
+    z-index: 1;
+}
+
+.file-upload-wrapper:hover::before {
+    background: var(--primary-hover);
+}
+
+/* Boutons */
+.btn {
+    border-radius: var(--border-radius);
+    font-weight: 500;
+    letter-spacing: 0.5px;
+    transition: var(--transition);
+    padding: 0.5rem 1.5rem;
+}
+
+.btn-primary {
+    background-color: var(--primary-color);
+    border-color: var(--primary-color);
+}
+
+.btn-primary:hover {
+    background-color: var(--primary-hover);
+    border-color: var(--primary-hover);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-sm);
+}
+
+.btn-outline-secondary {
+    border-color: var(--border-color);
+    color: var(--text-color);
+}
+
+.btn-outline-secondary:hover {
+    background-color: #f1f1f1;
+    border-color: #d1d1d1;
+    color: var(--text-color);
+}
+
+/* Animations */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.card {
+    animation: fadeIn 0.5s ease-out;
+}
+
+/* En-tête */
+.navbar {
+    background: linear-gradient(135deg, var(--whatsapp-green), #eef105);
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    padding: 0.8rem 0;
+}
+
+.navbar-brand {
+    font-weight: 600;
+    font-size: 1.4rem;
+    letter-spacing: 0.5px;
+    padding: 0;
+    margin-right: 1.5rem;
+    display: flex;
+    align-items: center;
+}
+
+.navbar-brand img {
+    height: 40px;
+    width: auto;
+    border-radius: 4px;
+    margin-right: 10px;
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.navbar-brand:hover img {
+    transform: scale(1.05);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+@media (max-width: 767.98px) {
+    .navbar-brand {
+        margin-right: 0.5rem;
+    }
+    
+    .navbar-brand img {
+        height: 36px !important;
+    }
+    
+    .navbar-brand span {
+        font-size: 1.2rem;
+    }
+}
+
+.navbar-brand, .nav-link {
+    color: white !important;
+    transition: all 0.3s ease;
+}
+
+.nav-link {
+    font-weight: 500;
+    padding: 0.5rem 1rem !important;
+    margin: 0 0.2rem;
+    border-radius: 5px;
+}
+
+.nav-link:hover, .nav-link.active {
+    background-color: rgba(255, 255, 255, 0.15);
+    color: var(--gold) !important;
+}
+
+/* Boutons */
+.btn {
+    padding: 0.5rem 1.2rem;
+    border-radius: 8px;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    font-size: 0.85rem;
+}
+
+.btn-primary {
+    background-color: var(--whatsapp-green);
+    border-color: var(--whatsapp-green);
+}
+
+.btn-primary:hover, .btn-primary:focus {
+    background-color: var(--whatsapp-green);
+    border-color: var(--whatsapp-green);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+.btn-success {
+    background-color: var(--whatsapp-light-green);
+    border-color: var(--whatsapp-light-green);
+}
+
+.btn-success:hover, .btn-success:focus {
+    background-color: #1da851;
+    border-color: #1da851;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+/* Cartes */
+.card {
+    border: none;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    transition: all 0.3s ease;
+    margin-bottom: 1.5rem;
+    overflow: hidden;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+}
+
+.card-header {
+    background-color: white;
+    border-bottom: 1px solid rgba(0,0,0,0.05);
+    font-weight: 600;
+    padding: 1rem 1.25rem;
+}
+
+/* Accents en or */
+.text-gold {
+    color: var(--gold) !important;
+}
+
+.bg-gold {
+    background-color: var(--gold) !important;
+}
+
+/* Formulaire */
+.form-control, .form-select {
+    border-radius: 8px;
+    padding: 0.6rem 0.9rem;
+    border: 1px solid #dee2e6;
+    transition: all 0.3s ease;
+}
+
+.form-control:focus, .form-select:focus {
+    border-color: var(--whatsapp-light-green);
+    box-shadow: 0 0 0 0.25rem rgba(18, 140, 126, 0.25);
+}
+
+/* Tableau */
+.table {
+    background-color: white;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 0 10px rgba(0,0,0,0.03);
+}
+
+.table thead th {
+    background-color: var(--whatsapp-green);
+    color: white;
+    border: none;
+    padding: 1rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    font-size: 0.8rem;
+    letter-spacing: 0.5px;
+}
+
+.table tbody tr {
+    transition: all 0.2s ease;
+}
+
+.table tbody tr:hover {
+    background-color: rgba(18, 140, 126, 0.05);
+}
+
+/* Alertes */
+.alert {
+    border: none;
+    border-radius: 8px;
+    padding: 1rem 1.25rem;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+}
+
+/* Badges */
+.badge {
+    padding: 0.4em 0.8em;
+    font-weight: 500;
+    letter-spacing: 0.3px;
+    border-radius: 20px;
+}
+
+.badge-whatsapp {
+    background-color: var(--whatsapp-light-green);
+    color: white;
+}
+
+/* Animation des icônes */
+.fas, .fab, .far {
+    transition: transform 0.3s ease;
+}
+
+.fas:hover, .fab:hover, .far:hover {
+    transform: scale(1.2);
+}
+
+/* Pied de page */
+footer {
+    background-color: white;
+    padding: 2rem 0;
+    margin-top: 3rem;
+    border-top: 1px solid rgba(0,0,0,0.05);
+    color: #6c757d;
+    font-size: 0.9rem;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .navbar-brand {
+        font-size: 1.2rem;
+    }
+    
+    h1 {
+        font-size: 1.8rem;
+    }
+    
+    .btn {
+        width: 100%;
+        margin-bottom: 0.5rem;
+    }
+}
+
+/* Effets de survol */
+.hover-gold:hover {
+    color: var(--gold) !important;
+}
+
+/* Espacement personnalisé */
+.mt-6 {
+    margin-top: 4rem !important;
+}
+
+.mb-6 {
+    margin-bottom: 4rem !important;
+}
+
+/* Animation de chargement */
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+.loading {
+    width: 30px;
+    height: 30px;
+    border: 3px solid rgba(255, 255, 255, 0.3);
+    border-radius: 50%;
+    border-top-color: white;
+    animation: spin 1s ease-in-out infinite;
+    margin: 20px auto;
+}
+
+/* Styles spécifiques pour les boutons d'action */
+.action-buttons .btn {
+    min-width: 100px;
+    text-align: center;
+    margin: 0 5px;
+}
+
+/* Style pour les cartes de statistiques */
+.stat-card {
+    border-left: 4px solid var(--whatsapp-green);
+    transition: all 0.3s ease;
+}
+
+.stat-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+/* Style pour les messages d'erreur */
+.error-message {
+    color: #dc3545;
+    font-size: 0.85rem;
+    margin-top: 0.25rem;
+}

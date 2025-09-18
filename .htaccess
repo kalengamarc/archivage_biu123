@@ -1,0 +1,25 @@
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteBase /archivage_biu123/
+    
+    # Rediriger vers public si on accède à la racine
+    RewriteCond %{REQUEST_URI} !^/archivage_biu123/public/
+    RewriteRule ^(.*)$ public/$1 [L]
+    
+    # Rediriger toutes les requêtes vers index.php
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteRule ^(.*)$ public/index.php?url=$1 [QSA,L]
+</IfModule>
+
+# Protéger les fichiers sensibles
+<FilesMatch "^\.">
+    Require all denied
+</FilesMatch>
+
+<FilesMatch "\.(htaccess|htpasswd|ini|log|sh|sql|tpl|txt|xml)$">
+    Require all denied
+</FilesMatch>
+
+# Désactiver l'affichage du contenu des répertoires
+Options -Indexes
