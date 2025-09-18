@@ -24,6 +24,9 @@
     <link href="/archivage_biu123/public/css/animations.css" rel="stylesheet">
     <link href="/archivage_biu123/public/css/components.css" rel="stylesheet">
     <link href="/archivage_biu123/public/css/print.css" rel="stylesheet" media="print">
+    <?php if (strpos($_SERVER['REQUEST_URI'], '/documents') !== false): ?>
+    <link href="/archivage_biu123/public/css/documents.css" rel="stylesheet">
+    <?php endif; ?>
     
     <!-- Préchargement des polices -->
     <link rel="preload" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
@@ -182,6 +185,14 @@
         <!-- Les toasts seront ajoutés ici dynamiquement -->
     </div>
     
+    <!-- Scripts JavaScript -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Scripts personnalisés -->
+    <?php if (strpos($_SERVER['REQUEST_URI'], '/documents') !== false): ?>
+        <script src="/archivage_biu123/public/js/documents.js"></script>
+    <?php endif; ?>
+    
     <script>
         // Activer les tooltips partout
         document.addEventListener('DOMContentLoaded', function() {
@@ -189,7 +200,8 @@
             var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'));
             var tooltipList = tooltipTriggerList.map(function (tooltipTriggerEl) {
                 return new bootstrap.Tooltip(tooltipTriggerEl, {
-                    trigger: 'hover focus'
+                    trigger: 'hover focus',
+                    html: true
                 });
             });
             
@@ -243,6 +255,15 @@
             // Masquer le contenu jusqu'au chargement complet
             document.documentElement.style.visibility = 'visible';
             document.documentElement.style.opacity = '1';
+            
+            // Initialiser les popovers
+            var popoverTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="popover"]'));
+            var popoverList = popoverTriggerList.map(function (popoverTriggerEl) {
+                return new bootstrap.Popover(popoverTriggerEl, {
+                    trigger: 'hover',
+                    html: true
+                });
+            });
         });
         
         // Amélioration du chargement des images

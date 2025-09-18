@@ -97,6 +97,22 @@ class TypeDocument {
         return $stmt->execute([':id' => $this->id]);
     }
     
+    // Récupérer les types de documents formatés pour un select
+    public static function getForSelect() {
+        $types = self::all(true); // Récupère uniquement les types actifs
+        $result = [];
+        
+        foreach ($types as $type) {
+            $result[] = [
+                'id' => $type->id,
+                'nom' => $type->nom,
+                'description' => $type->description
+            ];
+        }
+        
+        return $result;
+    }
+    
     // Compter le nombre de documents par type
     public function countDocuments() {
         $stmt = self::$pdo->prepare("SELECT COUNT(*) as count FROM documents WHERE type_document_id = :id");
